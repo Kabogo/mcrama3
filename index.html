@@ -1,0 +1,291 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>MC Rama | The Party Mistro</title>
+  <style>
+    body {
+      margin: 0;
+      font-family: 'Poppins', sans-serif;
+      background: #111;
+      color: #fff;
+      overflow-x: hidden;
+    }
+
+    header {
+      background: linear-gradient(90deg, #ff4081, #00c4cc);
+      color: #fff;
+      padding: 1rem 2rem;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      position: sticky;
+      top: 0;
+      z-index: 1000;
+      box-shadow: 0 4px 10px rgba(0,0,0,0.4);
+    }
+    header img.logo {
+      height: 60px;
+    }
+    header nav a {
+      color: #fff;
+      text-decoration: none;
+      margin: 0 15px;
+      font-weight: 600;
+      transition: color 0.3s;
+    }
+    header nav a:hover {
+      color: yellow;
+    }
+
+    .hero {
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      padding: 3rem 2rem;
+      background: radial-gradient(circle at top left, #ff4081, #00c4cc, #ffeb3b);
+      color: white;
+    }
+    .hero .profile-pic {
+      flex: 1;
+      display: flex;
+      justify-content: center;
+      align-items: center;
+    }
+    .hero .profile-pic img {
+      height: 70vh;
+      border-radius: 50%;
+      object-fit: cover;
+      border: 8px solid #fff;
+      box-shadow: 0 10px 30px rgba(0,0,0,0.5);
+      animation: float 4s ease-in-out infinite;
+    }
+    .hero .intro {
+      flex: 1;
+      padding: 2rem;
+      animation: fadeInRight 1.5s ease;
+    }
+    .hero .intro h1 {
+      font-size: 3.5rem;
+      margin-bottom: 1rem;
+      background: linear-gradient(90deg, #ffeb3b, #ff4081);
+      -webkit-background-clip: text;
+      -webkit-text-fill-color: transparent;
+    }
+    .hero .intro p {
+      font-size: 1.3rem;
+      margin-bottom: 2rem;
+    }
+    .hero .intro button {
+      padding: 1rem 2rem;
+      font-size: 1.1rem;
+      border: none;
+      border-radius: 40px;
+      background: linear-gradient(90deg, #00c4cc, #ff4081);
+      color: #fff;
+      cursor: pointer;
+      transition: transform 0.3s, box-shadow 0.3s;
+    }
+    .hero .intro button:hover {
+      transform: translateY(-3px);
+      box-shadow: 0 8px 20px rgba(0,0,0,0.4);
+    }
+
+    section {
+      padding: 4rem 2rem;
+      max-width: 1200px;
+      margin: auto;
+    }
+    section h2 {
+      text-align: center;
+      margin-bottom: 2rem;
+      font-size: 2.5rem;
+      color: #ffeb3b;
+      position: relative;
+    }
+    section h2::after {
+      content: '';
+      display: block;
+      width: 80px;
+      height: 4px;
+      background: #ff4081;
+      margin: 10px auto;
+      border-radius: 2px;
+    }
+
+    .about p {
+      max-width: 900px;
+      margin: auto;
+      font-size: 1.2rem;
+      text-align: center;
+    }
+
+    .services {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+      gap: 2rem;
+      text-align: center;
+    }
+    .services div {
+      background: rgba(255,255,255,0.05);
+      padding: 2rem;
+      border-radius: 12px;
+      box-shadow: 0 6px 20px rgba(0,0,0,0.4);
+      transition: transform 0.3s, background 0.3s;
+    }
+    .services div:hover {
+      transform: translateY(-8px);
+      background: rgba(255,64,129,0.2);
+    }
+
+    .videos {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+      gap: 1.5rem;
+    }
+    .videos iframe {
+      width: 100%;
+      height: 240px;
+      border-radius: 15px;
+      box-shadow: 0 6px 20px rgba(0,0,0,0.5);
+      transition: transform 0.3s;
+    }
+    .videos iframe:hover {
+      transform: scale(1.05);
+    }
+
+    form {
+      max-width: 700px;
+      margin: auto;
+      display: flex;
+      flex-direction: column;
+      gap: 1rem;
+    }
+    form input, form textarea, form button {
+      padding: 1rem;
+      border: none;
+      border-radius: 10px;
+      font-size: 1rem;
+    }
+    form input, form textarea {
+      background: rgba(255,255,255,0.1);
+      color: #fff;
+    }
+    form button {
+      background: linear-gradient(90deg, #ff4081, #00c4cc);
+      color: #fff;
+      font-weight: bold;
+      cursor: pointer;
+      transition: transform 0.3s, box-shadow 0.3s;
+    }
+    form button:hover {
+      transform: translateY(-3px);
+      box-shadow: 0 8px 20px rgba(0,0,0,0.4);
+    }
+
+    footer {
+      background: #000;
+      color: #aaa;
+      text-align: center;
+      padding: 2rem;
+      margin-top: 2rem;
+      font-size: 0.9rem;
+    }
+
+    @keyframes float {
+      0%, 100% { transform: translateY(0); }
+      50% { transform: translateY(-15px); }
+    }
+    @keyframes fadeInRight {
+      from { opacity: 0; transform: translateX(50px); }
+      to { opacity: 1; transform: translateX(0); }
+    }
+  </style>
+</head>
+<body>
+
+  <header>
+    <img src="logo.jpg" alt="MC Rama Logo" class="logo">
+    <nav>
+      <a href="#about">About</a>
+      <a href="#services">Services</a>
+      <a href="#videos">Showcase</a>
+      <a href="#booking">Booking</a>
+      <a href="#contact">Contact</a>
+    </nav>
+  </header>
+
+  <section class="hero">
+    <div class="profile-pic">
+      <img src="profile.jpg" alt="MC Rama Profile">
+    </div>
+    <div class="intro">
+      <h1>MC Rama</h1>
+      <p>The Party Mistro – turning every stage into pure energy, excitement, and unforgettable vibes. From intimate weddings to roaring concerts, Rama’s mic presence guarantees your audience stays hyped and engaged from start to finish.</p>
+      <button onclick="document.getElementById('booking').scrollIntoView({behavior:'smooth'})">Book MC Rama</button>
+    </div>
+  </section>
+
+  <section id="about" class="about">
+    <h2>About MC Rama</h2>
+    <p>MC Rama isn’t just a host – he’s an experience. With a natural gift for connecting with crowds, blending humor, energy, and professionalism, Rama has become the go-to MC for top-tier events. His passion lies in making every moment memorable, leaving guests talking long after the event ends.</p>
+  </section>
+
+  <section id="services">
+    <h2>Services</h2>
+    <div class="services">
+      <div>
+        <h3>Corporate Events</h3>
+        <p>Injecting energy and charisma into award nights, launches, and galas – Rama makes business celebrations both professional and fun.</p>
+      </div>
+      <div>
+        <h3>Weddings</h3>
+        <p>Seamlessly guiding your big day with elegance, fun, and a personal touch that celebrates your love story.</p>
+      </div>
+      <div>
+        <h3>Concerts & Festivals</h3>
+        <p>Keeping the crowd alive and the stage on fire – Rama knows how to hype audiences of all sizes.</p>
+      </div>
+      <div>
+        <h3>Private Parties</h3>
+        <p>From birthdays to anniversaries, Rama turns private moments into electrifying celebrations.</p>
+      </div>
+    </div>
+  </section>
+
+  <section id="videos">
+    <h2>Skills Showcase</h2>
+    <p style="text-align:center; max-width:800px; margin:auto;">See Rama in action: powerful voice, magnetic presence, and unstoppable energy. Each video captures the magic he brings to every stage.</p>
+    <div class="videos">
+      <iframe src="https://www.youtube.com/embed/VIDEO_ID1" frameborder="0" allowfullscreen></iframe>
+      <iframe src="https://www.youtube.com/embed/VIDEO_ID2" frameborder="0" allowfullscreen></iframe>
+      <iframe src="https://www.youtube.com/embed/VIDEO_ID3" frameborder="0" allowfullscreen></iframe>
+      <iframe src="https://www.youtube.com/embed/VIDEO_ID4" frameborder="0" allowfullscreen></iframe>
+    </div>
+  </section>
+
+  <section id="booking">
+    <h2>Book MC Rama</h2>
+    <p style="text-align:center; max-width:800px; margin:auto;">Let’s make your event unforgettable. Complete the form below, and we’ll create a custom package for your special occasion.</p>
+    <form>
+      <input type="text" placeholder="Your Name" required>
+      <input type="email" placeholder="Your Email" required>
+      <input type="tel" placeholder="Phone Number" required>
+      <input type="text" placeholder="Event Type (Wedding, Concert, Corporate...)" required>
+      <textarea rows="5" placeholder="Event Details (date, venue, audience size...)" required></textarea>
+      <button type="submit">Submit Booking Request</button>
+    </form>
+  </section>
+
+  <section id="contact">
+    <h2>Contact</h2>
+    <p style="text-align:center;">Reach MC Rama’s team directly via <strong>info@mcrama.com</strong> or call <strong>+256 700 123 456</strong>. Follow on socials for live highlights, upcoming shows, and more vibrant energy.</p>
+  </section>
+
+  <footer>
+    <p>&copy; 2025 MC Rama | The Party Mistro. All Rights Reserved.</p>
+  </footer>
+
+</body>
+</html>
